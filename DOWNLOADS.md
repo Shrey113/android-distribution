@@ -1,27 +1,45 @@
 # Downloads
 
-Release assets are hosted via **GitHub Releases** (never committed to Git).
+Images are published as **GitHub Releases** (never committed to Git), in the layout of the
+upstream DSA project.
 
-| Release | Target | Android | Archive | Status |
-|---|---|---|---|---|
-| [v17.0.0-16373615-9](https://github.com/Shrey113/android-distribution/releases/tag/v17.0.0-16373615-9) | `android-17-x86_64` | 17 (AOSP build 16373615) | `android-17-x86_64-17.0.0-16373615-9.tar.gz` (1.17 GB) | Pre-release |
+## Image releases: `android-<version>`
+Each image has its own release, for example
+[`android-17.0.0-16373615-9`](https://github.com/Shrey113/android-distribution/releases/tag/android-17.0.0-16373615-9).
+Each file can be downloaded directly:
 
-Each release carries:
-- `images.json`: schema v2 manifest (archive name, size, SHA-256, and `.partNNN` chunks when the archive is over 1800 MiB)
-- `images.json.sig`: ED25519 SSH signature (`ssh-keygen -Y sign -n android-release`), checked against [`keys/allowed_signers`](keys/allowed_signers)
-- the archive itself, or its `*.tar.gz.partNNN` chunks
+| Asset | What it is | In the list |
+|---|---|---|
+| `system.vhdx` | Read-only system disk: super partition (system, vendor, product, system_ext, odm…), vbmeta, boot, init_boot, vendor_boot | ✔ |
+| `data.vhdx` | Empty template of the user's data disk (misc, metadata, userdata) | ✔ |
+| `initrd.img` | Vendor + generic ramdisks | ✔ |
+| `bzImage` | Guest kernel | ✔ |
+| `image.json` | Version, kernel command line, SHA-256 of every boot file | ✔ |
+| `image.json.sig` | `image.json` signed with the image's AVB key | ✔ |
+| `NOTICE.xml.gz` | License notices of everything in the image | ✔ |
+| `arm-translation.zip` | Default ARM64 translation package (Digitalis / berberis, Apache-2.0) | |
+| `kernel-source.tar.gz` | Complete source of `bzImage` (GPL-2.0) | |
 
-A copy of each published manifest is kept in [`manifests/`](manifests/).
+Direct links for 17.0.0-16373615-9:
+* [arm-translation.zip](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/arm-translation.zip)
+* [bzImage](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/bzImage)
+* [data.vhdx](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/data.vhdx)
+* [image.json](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/image.json)
+* [image.json.sig](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/image.json.sig)
+* [initrd.img](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/initrd.img)
+* [kernel-source.tar.gz](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/kernel-source.tar.gz)
+* [NOTICE.xml.gz](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/NOTICE.xml.gz)
+* [system.vhdx](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/system.vhdx)
 
-**Easiest:** [`scripts/install-image.ps1`](scripts/install-image.ps1) downloads, verifies and extracts in one step (see [Installation](INSTALLATION.md)).
+## The image lists: release `images`
+[`images`](https://github.com/Shrey113/android-distribution/releases/tag/images) always holds the current lists:
 
-## What's in the image archive
-| File | What it is |
+| Asset | Read by |
 |---|---|
-| `system.vhdx` | Read-only system disk: super partition (system, vendor, product, system_ext, odm…), vbmeta, boot, init_boot, vendor_boot |
-| `data.vhdx` | Empty template of the user data disk (misc, metadata, userdata) |
-| `initrd.img` | Vendor + generic ramdisks |
-| `bzImage` | Guest kernel (DSA prebuilt) |
-| `image.json`, `image.json.sig` | Version, kernel command line, SHA-256 of every file, signed with the image's AVB key |
-| `arm-translation.zip` | Default ARM64 translation package (Digitalis / berberis, Apache-2.0) |
-| `NOTICE.xml.gz` | Open-source license notices of everything in the image |
+| `images.json` | hosts on the stable channel |
+| `images-prerelease.json` | hosts on the pre-release channel |
+| `*.json.sig` | Ed25519 signature (hex) the DSA host checks with [`keys/images-list.pub`](keys/images-list.pub) |
+| `*.json.ssh-sig` | the same list signed with the SSH release key ([`keys/allowed_signers`](keys/allowed_signers)), which `install-image.ps1` checks |
+
+Each list names every image's files with their URL, size and SHA-256 (DSA list format 1).
+Copies of the published lists are kept in [`manifests/images/`](manifests/images/).
