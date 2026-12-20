@@ -33,10 +33,13 @@ function Get-Sha256($path) { (Get-FileHash -Algorithm SHA256 -LiteralPath $path)
 if ($Tag) {
     $release = Invoke-RestMethod -Headers $headers "https://api.github.com/repos/$Repo/releases/tags/$Tag"
 } else {
-    $release = Invoke-RestMethod -Headers $headers "https://api.github.com/repos/$Repo/releases?per_page=20" |
-        Where-Object { -not $_.draft -and ($_.assets.name -contains 'images.json') } |
-        Where-Object { $_.tag_name -notlike '*pipeline-test*' } |
-        Select-Object -First 1
+    # Windows PowerShell 5.1 passes a JSON array down the pipeline as one object: unroll it first.
+    $list = Invoke-RestMethod -Headers $headers "https://api.github.com/repos/$Repo/releases?per_page=20"
+    $release = $null
+    foreach ($r in $list) {
+        if ($r.draft -or $r.tag_name -like '*pipeline-test*') { continue }
+        if (@($r.assets | ForEach-Object { $_.name }) -contains 'images.json') { $release = $r; break }
+    }
     if (-not $release) { throw "No release with images.json found in $Repo" }
 }
 Say "Release $($release.tag_name)$(if ($release.prerelease) { ' (pre-release)' })"
