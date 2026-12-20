@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-20T21:50:33.064150+00:00",
+  "releases": {
+    "android-17-x86_64": {
+      "version": "17.0.0-16373615-9",
+      "android_version": "17",
+      "arch": "x86_64",
+      "product": "aosp_cf_x86_64_only_phone",
+      "file": "android-17-x86_64-17.0.0-16373615-9.tar.gz",
+      "size_bytes": 1169265198,
+      "sha256": "d828660d2c4e9551ea91e95244228fb6cb712c121c81084ac918e4b8b829f76f"
+    }
+  }
+}
