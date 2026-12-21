@@ -32,7 +32,19 @@ $ua = @{ 'User-Agent' = 'android-distribution-installer' }
 
 function Say($msg) { Write-Host "==> $msg" -ForegroundColor Cyan }
 function Get-Sha256($path) { (Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash.ToLowerInvariant() }
-function Get-File($url, $out) { Invoke-WebRequest -UseBasicParsing -Headers $ua -Uri $url -OutFile $out }
+# Windows 10 1803+ ships curl.exe: it retries dropped connections and resumes a partial file
+# (-C -), which matters for the 1.7 GB system disk. Invoke-WebRequest is the fallback.
+$curl = "$env:WINDIR\System32\curl.exe"
+function Get-File($url, $out, [switch]$Resume) {
+    if (Test-Path $curl) {
+        $resumeArgs = if ($Resume) { @('-C', '-') } else { @() }
+        & $curl -fL --retry 10 --retry-all-errors --retry-delay 3 --connect-timeout 30 -sS `
+            -A $ua['User-Agent'] @resumeArgs -o $out $url
+        if ($LASTEXITCODE -ne 0) { throw "download failed ($LASTEXITCODE): $url (run the script again to resume)" }
+    } else {
+        Invoke-WebRequest -UseBasicParsing -Headers $ua -Uri $url -OutFile $out
+    }
+}
 
 $work = Join-Path $Dest '.download'
 New-Item -ItemType Directory -Force -Path $work | Out-Null
@@ -83,9 +95,11 @@ foreach ($f in $image.files) {
         continue
     }
     Write-Host "    downloading $($f.name) ($([math]::Round($f.size / 1MB, 1)) MB)"
-    Get-File $f.url "$out.part"
+    # A .part left by an interrupted run is resumed, unless it is already too big.
+    if ((Test-Path "$out.part") -and (Get-Item "$out.part").Length -gt [int64]$f.size) { Remove-Item -Force "$out.part" }
+    Get-File $f.url "$out.part" -Resume
     if ((Get-Item "$out.part").Length -ne [int64]$f.size) { throw "$($f.name): size mismatch" }
-    if ((Get-Sha256 "$out.part") -ne $f.sha256) { throw "$($f.name): SHA-256 mismatch" }
+    if ((Get-Sha256 "$out.part") -ne $f.sha256) { Remove-Item -Force "$out.part"; throw "$($f.name): SHA-256 mismatch (removed; run again)" }
     Move-Item -Force "$out.part" $out
 }
 
