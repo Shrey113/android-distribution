@@ -22,7 +22,9 @@ param(
     [ValidateSet('prerelease', 'stable')]
     [string]$Channel = 'prerelease',
     [string]$Dest = (Join-Path $env:LOCALAPPDATA 'android-distribution\images'),
-    [string]$Repo = 'Shrey113/android-distribution'
+    [string]$Repo = 'Shrey113/android-distribution',
+    [switch]$ResetData,
+    [string]$DsaExe = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -111,7 +113,31 @@ foreach ($p in $img.files.PSObject.Properties) {
 }
 Remove-Item -Recurse -Force -LiteralPath $work
 
+# 5. Warn or reset existing DSA user data if switching KeyMint backends (prevents filecrypto_failed -> recovery loop)
+$kmBackend = if ($img.kernel_cmdline -match 'androidboot\.vendor\.apex\.com\.android\.hardware\.keymint=none') {
+    'dsa-keymint (host-rooted TPM key)'
+} elseif ($img.kernel_cmdline -match 'androidboot\.vendor\.apex\.com\.android\.hardware\.keymint=([^\s]+)') {
+    $Matches[1]
+} else {
+    'default'
+}
+$dsaCmd = if ($DsaExe) { $DsaExe } else { (Get-Command dsa.exe -ErrorAction SilentlyContinue).Source }
+if ($ResetData) {
+    if ($dsaCmd -and (Test-Path $dsaCmd)) {
+        Say "Resetting existing DSA user data via $dsaCmd reset-data --yes"
+        & $dsaCmd reset-data --yes
+        if ($LASTEXITCODE -ne 0) { throw "dsa.exe reset-data failed (exit $LASTEXITCODE)" }
+    } else {
+        Write-Warning "-ResetData was specified, but dsa.exe was not found (pass -DsaExe <path>)."
+    }
+}
+
 Write-Host ''
 Write-Host "Image ready: $imageDir" -ForegroundColor Green
-Write-Host 'Boot it with the make-own-android host stack (Administrator PowerShell):'
+Write-Host "KeyMint backend: $kmBackend" -ForegroundColor Cyan
+Write-Host 'IMPORTANT: If you previously booted a different Android image (e.g. upstream DSA with' -ForegroundColor Yellow
+Write-Host 'dsa-keymint), its /data disk cannot be decrypted by this image (filecrypto_failed /' -ForegroundColor Yellow
+Write-Host 'reboot into recovery). Reset user data once before first boot:' -ForegroundColor Yellow
+Write-Host '    dsa.exe reset-data --yes' -ForegroundColor Yellow
+Write-Host 'Or boot with the make-own-android host stack (Administrator PowerShell):'
 Write-Host "    .\scripts\run_host_stack.ps1 -ImageDir `"$imageDir`" -ResetData -KeepRunning -BootTimeoutSeconds 180"

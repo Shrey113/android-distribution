@@ -6,6 +6,7 @@
 - New system permissions for the bridge in `privapp-permissions-com.shrey.systembridge.xml`; ANSWER_PHONE_CALLS granted by default.
 - Listed in `images.json` (stable) and `images-prerelease.json`; 17.0.0-16373615-9 stays listed.
 - Passed `check-image.py`.
+- Updated `scripts/install-image.ps1`, `README.md`, and `INSTALLATION.md` to warn and support `-ResetData` (`dsa.exe reset-data --yes`) when switching from upstream DSA (`dsa-keymint`) to `rust_nonsecure`, preventing `filecrypto_failed` / `recovery` reboot loops.
 
 ## 17.0.0-16373615-9 (pre-release)
 - Published like upstream DSA: release `android-17.0.0-16373615-9` with the image files as individual assets (plus `kernel-source.tar.gz` for `bzImage`), and release `images` with the signed lists `images.json` / `images-prerelease.json` (Ed25519 `.sig` for DSA hosts, SSH `.ssh-sig`).
