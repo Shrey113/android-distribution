@@ -52,6 +52,55 @@
           "sha256": "ecbfa4d1db505bbb79e9835efb6ae966d31f8596be723f193dd6c16b5d6b1d1c"
         }
       ]
+    },
+    {
+      "version": "17.0.0-16373615-11",
+      "android_major": 17,
+      "build": 1637361511,
+      "files": [
+        {
+          "name": "NOTICE.xml.gz",
+          "url": "https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/NOTICE.xml.gz",
+          "size": 360601,
+          "sha256": "82c659ffda35a8e3f0ab410b0826befddad38d88b410acaab8e853347e09f950"
+        },
+        {
+          "name": "bzImage",
+          "url": "https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/bzImage",
+          "size": 14459904,
+          "sha256": "810d11c6a31cdd01a2b9bd3a2a470b80ddcf0e8b1749309ccc14afc23d77d6ff"
+        },
+        {
+          "name": "data.vhdx",
+          "url": "https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/data.vhdx",
+          "size": 41943040,
+          "sha256": "98eac3ef7e6dd8fa9875f12317b27cd56fcf370fefbf558bd5d0aaaf845fb78e"
+        },
+        {
+          "name": "image.json",
+          "url": "https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/image.json",
+          "size": 3075,
+          "sha256": "04857997f4630e9ac6948edefb3b0827675bb5cb6ce56128aa0686ecdc0bdf66"
+        },
+        {
+          "name": "image.json.sig",
+          "url": "https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/image.json.sig",
+          "size": 512,
+          "sha256": "b677d5d5b53f3f599ffa9ed17474b113ec7f24b71d2f7c4b2ec79bafc2641568"
+        },
+        {
+          "name": "initrd.img",
+          "url": "https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/initrd.img",
+          "size": 17699195,
+          "sha256": "c337b93f7894f68491a5c999de3586e724e0c60988257ff555dc9eff57f7dbea"
+        },
+        {
+          "name": "system.vhdx",
+          "url": "https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/system.vhdx",
+          "size": 1837105152,
+          "sha256": "5dc622f79b2ad4023ebf29f9b3498f068a703552f674e4ba732c87d5237c6854"
+        }
+      ]
     }
   ]
 }

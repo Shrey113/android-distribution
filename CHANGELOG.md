@@ -1,5 +1,12 @@
 # Changelog
 
+## 17.0.0-16373615-11 (stable)
+- The official image of ADB Device Manager: offered as **Android 17 (Recommended)** in its Hyper-V setup.
+- Desktop System Bridge v2 (`com.shrey.systembridge`): App Manager through system APIs (install in chunks, uninstall, runtime and special-access permissions, force stop, clear data, enable/disable), live calls (number, contact, answer/end, mute, speaker), volume for every stream with ringer mode and change events, notifications, media sessions and app usage.
+- New system permissions for the bridge in `privapp-permissions-com.shrey.systembridge.xml`; ANSWER_PHONE_CALLS granted by default.
+- Listed in `images.json` (stable) and `images-prerelease.json`; 17.0.0-16373615-9 stays listed.
+- Passed `check-image.py`.
+
 ## 17.0.0-16373615-9 (pre-release)
 - Published like upstream DSA: release `android-17.0.0-16373615-9` with the image files as individual assets (plus `kernel-source.tar.gz` for `bzImage`), and release `images` with the signed lists `images.json` / `images-prerelease.json` (Ed25519 `.sig` for DSA hosts, SSH `.ssh-sig`).
 - First Android image: Android 17, x86_64, from AOSP CI build 16373615 (`aosp_cf_x86_64_only_phone`, security patch 2026-06-05), re-signed with this distribution's keys.

@@ -5,7 +5,8 @@ upstream DSA project.
 
 ## Image releases: `android-<version>`
 Each image has its own release, for example
-[`android-17.0.0-16373615-9`](https://github.com/Shrey113/android-distribution/releases/tag/android-17.0.0-16373615-9).
+[`android-17.0.0-16373615-11`](https://github.com/Shrey113/android-distribution/releases/tag/android-17.0.0-16373615-11).
+ADB Device Manager offers this image as **Android 17 (Recommended)** in Create own Android → Hyper-V (Windows 11).
 Each file can be downloaded directly:
 
 | Asset | What it is | In the list |
@@ -20,16 +21,16 @@ Each file can be downloaded directly:
 | `arm-translation.zip` | Default ARM64 translation package (Digitalis / berberis, Apache-2.0) | |
 | `kernel-source.tar.gz` | Complete source of `bzImage` (GPL-2.0) | |
 
-Direct links for 17.0.0-16373615-9:
-* [arm-translation.zip](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/arm-translation.zip)
-* [bzImage](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/bzImage)
-* [data.vhdx](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/data.vhdx)
-* [image.json](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/image.json)
-* [image.json.sig](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/image.json.sig)
-* [initrd.img](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/initrd.img)
-* [kernel-source.tar.gz](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/kernel-source.tar.gz)
-* [NOTICE.xml.gz](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/NOTICE.xml.gz)
-* [system.vhdx](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-9/system.vhdx)
+Direct links for 17.0.0-16373615-11:
+* [arm-translation.zip](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/arm-translation.zip)
+* [bzImage](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/bzImage)
+* [data.vhdx](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/data.vhdx)
+* [image.json](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/image.json)
+* [image.json.sig](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/image.json.sig)
+* [initrd.img](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/initrd.img)
+* [kernel-source.tar.gz](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/kernel-source.tar.gz)
+* [NOTICE.xml.gz](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/NOTICE.xml.gz)
+* [system.vhdx](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/system.vhdx)
 
 ## The image lists: release `images`
 [`images`](https://github.com/Shrey113/android-distribution/releases/tag/images) always holds the current lists:
