@@ -1,5 +1,13 @@
 # Changelog
 
+What changed in an image or in the engine is on its [release page](https://github.com/Shrey113/android-distribution/releases). This file is about the distribution itself.
+
+## 2026-12-24
+- The DSA engine is published here too, in the release `engine`, beside the images it runs.
+- Images have a version for users, such as v2.1.1. The images from before have one now: v2.0.1 (`-9`), v2.0.2 (`-11`) and v2.0.3 (`-12`).
+- Android 16 images are published in the same way as Android 17.
+- `version.json` names the newest image of each Android version.
+
 ## 17.0.0-16373615-11 (stable)
 - The official image of ADB Device Manager: offered as **Android 17 (Recommended)** in its Hyper-V setup.
 - Desktop System Bridge v2 (`com.shrey.systembridge`): App Manager through system APIs (install in chunks, uninstall, runtime and special-access permissions, force stop, clear data, enable/disable), live calls (number, contact, answer/end, mute, speaker), volume for every stream with ringer mode and change events, notifications, media sessions and app usage.

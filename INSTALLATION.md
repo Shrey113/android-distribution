@@ -1,51 +1,47 @@
-# Installation Guide
+# Installation
 
-## Prerequisites
-- Windows 10/11 (x86_64) with Hyper-V / Virtual Machine Platform available
-- Hardware virtualization enabled in BIOS/UEFI (Intel VT-x / AMD-V)
-- Windows **OpenSSH Client** (built in on Windows 10 1809+), used to verify the list
-- A DSA Windows host stack (`dsa-hostd`, `dsa-wm`, `dsa-gfx`, `dsa`), for example from `make-own-android` (`scripts\build_all.ps1 -BuildEngine`)
+## You need
+- Windows 11 on an x86_64 PC
+- Virtual Machine Platform turned on in Windows features
+- Virtualization turned on in the BIOS (Intel VT-x or AMD-V)
 
-## Download and verify an image
+## With ADB Device Manager
+Open the Hyper-V Android setup in the app. It checks the PC, downloads the engine, and lists the Android versions to choose from.
+
+- **Update the engine:** step 2 shows "Update tools" when a newer engine is out.
+- **Update Android:** step 3 shows a new version of your Android under "Android updates". Your apps and data stay.
+- **Change between Android 17 and Android 16:** press Download beside the other one. Each Android keeps its own apps and data on the PC, so changing back finds them again.
+
+## Without the app
+[`scripts/install-image.ps1`](scripts/install-image.ps1) downloads an image and checks it. It needs the OpenSSH Client, which is part of Windows.
+
 ```powershell
 git clone https://github.com/Shrey113/android-distribution
 cd android-distribution
-powershell -ExecutionPolicy Bypass -File .\scripts\install-image.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\install-image.ps1 -Channel stable
 ```
-By default this picks the newest Android 17 image from `images-prerelease.json`. Use `-Channel stable`,
-`-Version 17.0.0-16373615-11` or `-Major 16` to choose another. The script:
-1. checks the list's signature,
+
+This takes the newest Android 17. Add `-Major 16` for Android 16, or `-Version 17.0.0-16373615-12` for one image. The script:
+1. checks the signature of the list,
 2. downloads each file and checks its size and SHA-256 against the list,
-3. checks `image.json`'s own hashes.
+3. checks the SHA-256 values in `image.json`.
 
-The image lands in `%LOCALAPPDATA%\android-distribution\images\<version>`; change that with `-Dest`.
-If you run it again, it skips files you already have.
+The image goes to `%LOCALAPPDATA%\android-distribution\images\<version>`. `-Dest` changes that. Run it again after a broken download: files that are complete are skipped.
 
-## Boot it (Administrator PowerShell, in make-own-android)
-```powershell
-.\scripts\run_host_stack.ps1 -ImageDir "$env:LOCALAPPDATA\android-distribution\images\17.0.0-16373615-11" -ResetData -KeepRunning -BootTimeoutSeconds 180
-```
-- Use `-ResetData` on the first boot of a new image: its keys differ from an older data disk's.
-- Images are signed with this distribution's own keys, not the upstream DSA release key. A host built
-  without a built-in AVB key boots them as verified-boot **orange** (unlocked), which is expected.
-  A host with the upstream DSA key built in refuses them.
-
-## Use the list from a DSA host
-To have the DSA service download and update images itself, set the `update` section of the host
-configuration to this repository's list and key:
+## Use the list from another DSA host
+Set the `update` section of the host's configuration:
 ```json
 "update": {
   "list_url": "https://github.com/Shrey113/android-distribution/releases/download/images/images.json",
   "trusted_keys": ["f38848a94614af9746611dc2a6e5a3513fc4cc4785a7cc1817066e190901e6aa"]
 }
 ```
-A host on the pre-release channel reads `images-prerelease.json`, published beside it.
+The images are signed with this distribution's own keys. A host with another project's AVB key built in refuses them.
 
-## Troubleshooting: `filecrypto_failed` or reboot into `recovery`
-If Android fails during startup with `encryptWithKeystoreKey failed` / `filecrypto_failed` and reboots into `recovery`:
-- This happens when an existing `data.vhdx` / `android.vhdx` was encrypted by a different KeyMint backend (for example, switching from upstream DSA's host-rooted `dsa-keymint` to this image's `com.android.hardware.keymint.rust_nonsecure`, or vice versa).
-- Reset user data once so a fresh compatible data disk is created:
-  ```powershell
-  dsa.exe reset-data --yes
-  ```
-- Or run `install-image.ps1 -ResetData -DsaExe <path-to-dsa.exe>`.
+## Android restarts into recovery (`filecrypto_failed`)
+The data disk was encrypted by another kind of image. These images use software KeyMint (`rust_nonsecure`); the original DSA images use `dsa-keymint`.
+
+The engine in this repository keeps the data of each kind apart, so this does not happen with it. With another host, reset the data. **This erases the apps and data in that Android:**
+```powershell
+dsa.exe reset-data --yes
+```

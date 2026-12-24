@@ -1,46 +1,37 @@
 # Downloads
 
-Images are published as **GitHub Releases** (never committed to Git), in the layout of the
-upstream DSA project.
+Everything is in the [releases](https://github.com/Shrey113/android-distribution/releases) of this repository. The files are never committed to Git.
 
-## Image releases: `android-<version>`
-Each image has its own release, for example
-[`android-17.0.0-16373615-11`](https://github.com/Shrey113/android-distribution/releases/tag/android-17.0.0-16373615-11).
-ADB Device Manager offers this image as **Android 17 (Recommended)** in Create own Android → Hyper-V (Windows 11).
-Each file can be downloaded directly:
+## The engine: release `engine`
+This release always holds the newest engine.
 
-| Asset | What it is | In the list |
-|---|---|---|
-| `system.vhdx` | Read-only system disk: super partition (system, vendor, product, system_ext, odm…), vbmeta, boot, init_boot, vendor_boot | ✔ |
-| `data.vhdx` | Empty template of the user's data disk (misc, metadata, userdata) | ✔ |
-| `initrd.img` | Vendor + generic ramdisks | ✔ |
-| `bzImage` | Guest kernel | ✔ |
-| `image.json` | Version, kernel command line, SHA-256 of every boot file | ✔ |
-| `image.json.sig` | `image.json` signed with the image's AVB key | ✔ |
-| `NOTICE.xml.gz` | License notices of everything in the image | ✔ |
-| `arm-translation.zip` | Default ARM64 translation package (Digitalis / berberis, Apache-2.0) | |
-| `kernel-source.tar.gz` | Complete source of `bzImage` (GPL-2.0) | |
-
-Direct links for 17.0.0-16373615-11:
-* [arm-translation.zip](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/arm-translation.zip)
-* [bzImage](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/bzImage)
-* [data.vhdx](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/data.vhdx)
-* [image.json](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/image.json)
-* [image.json.sig](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/image.json.sig)
-* [initrd.img](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/initrd.img)
-* [kernel-source.tar.gz](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/kernel-source.tar.gz)
-* [NOTICE.xml.gz](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/NOTICE.xml.gz)
-* [system.vhdx](https://github.com/Shrey113/android-distribution/releases/download/android-17.0.0-16373615-11/system.vhdx)
-
-## The image lists: release `images`
-[`images`](https://github.com/Shrey113/android-distribution/releases/tag/images) always holds the current lists:
-
-| Asset | Read by |
+| File | What it is |
 |---|---|
-| `images.json` | hosts on the stable channel |
-| `images-prerelease.json` | hosts on the pre-release channel |
-| `*.json.sig` | Ed25519 signature (hex) the DSA host checks with [`keys/images-list.pub`](keys/images-list.pub) |
-| `*.json.ssh-sig` | the same list signed with the SSH release key ([`keys/allowed_signers`](keys/allowed_signers)), which `install-image.ps1` checks |
+| `hyper_v_android_engine.zip` | The engine: `dsa.exe`, `dsa-hostd.exe`, `dsa-wm.exe`, `dsa-gfx.exe` and `dsa-app-window.exe` |
+| `engine.json` | Its version, when it was built, and the size and SHA-256 of the zip and of each program |
 
-Each list names every image's files with their URL, size and SHA-256 (DSA list format 1).
-Copies of the published lists are kept in [`manifests/images/`](manifests/images/).
+## The images: releases `android-<version>`
+Each image has a release of its own, titled like "Android 17 with ADB Device Manager system v2.1.1".
+
+| File | What it is | In the signed list |
+|---|---|---|
+| `system.vhdx` | System disk, read-only: the Android system, vendor and boot partitions | Yes |
+| `data.vhdx` | Empty template of the user's data disk | Yes |
+| `initrd.img` | Ramdisks | Yes |
+| `bzImage` | Linux kernel | Yes |
+| `image.json` | Version, kernel command line, and the SHA-256 of every boot file | Yes |
+| `image.json.sig` | `image.json` signed with the image's AVB key | Yes |
+| `NOTICE.xml.gz` | License notices of everything in the image | Yes |
+| `arm-translation.zip` | Lets ARM64 apps run (Digitalis, Apache-2.0) | No, `image.json` has its SHA-256 |
+| `kernel-source.tar.gz` | Complete source of `bzImage` (GPL-2.0) | No |
+
+## What is newest: release `images`
+| File | What it is |
+|---|---|
+| [`version.json`](https://github.com/Shrey113/android-distribution/releases/download/images/version.json) | The newest image of each Android version, in plain words |
+| [`images.json`](https://github.com/Shrey113/android-distribution/releases/download/images/images.json) | The signed list of the stable images: every file's address, size and SHA-256 |
+| [`images-prerelease.json`](https://github.com/Shrey113/android-distribution/releases/download/images/images-prerelease.json) | The same with the pre-releases |
+| `*.json.sig` | Ed25519 signature of a list, which the engine checks with [`keys/images-list.pub`](keys/images-list.pub) |
+| `*.json.ssh-sig` | SSH signature of a list, which `install-image.ps1` checks with [`keys/allowed_signers`](keys/allowed_signers) |
+
+ADB Device Manager shows what `version.json` names. The engine installs an update only from the signed list.
